@@ -26,3 +26,23 @@ main {
     aspect-ratio: 1 / 1;
     border: 6px solid #0d1b3d;
 }
+
+.casa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clara {
+    background-color: #f4f8fd;
+}
+
+.escura {
+    background-color: #3b78c4;
+}
+
+.casa img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
