@@ -3,3 +3,26 @@
     margin: 0;
     padding: 0;
 }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1f2a44;
+}
+
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: min(90vmin, 640px);
+    aspect-ratio: 1 / 1;
+    border: 6px solid #0d1b3d;
+}
