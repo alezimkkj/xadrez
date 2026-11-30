@@ -14,8 +14,11 @@ body {
 
 main {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: stretch;
+    gap: 40px;
+    padding: 40px 24px;
+    box-sizing: border-box;
 }
 
 .tabuleiro {
@@ -25,6 +28,7 @@ main {
     width: min(90vmin, 640px);
     aspect-ratio: 1 / 1;
     border: 6px solid #0d1b3d;
+    flex-shrink: 0;
 }
 
 .casa {
@@ -67,4 +71,209 @@ main {
     text-indent: 0.5em;
     text-transform: uppercase;
     color: #f5f1e8;
+}
+
+.menu {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 22px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid rgba(15, 27, 45, 0.1);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15, 27, 45, 0.08);
+    font-family: "Inter", sans-serif;
+    color: #0f1b2d;
+}
+
+.abas {
+    display: flex;
+    padding: 4px;
+    background: #eef2f8;
+    border-radius: 10px;
+}
+
+.aba {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b7a90;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.aba.ativa {
+    background: #0f1b2d;
+    color: #ffffff;
+}
+
+.painel {
+    display: none;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.painel.ativo {
+    display: flex;
+}
+
+.secao {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.secao-titulo {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6b7a90;
+}
+
+.opcoes {
+    display: flex;
+    gap: 8px;
+}
+
+.opcoes.oculto {
+    display: none;
+}
+
+.opcao {
+    flex: 1;
+    padding: 10px 0;
+    border: 1px solid rgba(15, 27, 45, 0.15);
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #0f1b2d;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.opcao:hover {
+    border-color: #2f6fed;
+}
+
+.opcao.ativa {
+    background: #2f6fed;
+    border-color: #2f6fed;
+    color: #ffffff;
+}
+
+.botao-lado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid rgba(15, 27, 45, 0.15);
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #0f1b2d;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.botao-lado:hover {
+    border-color: #2f6fed;
+}
+
+.lado-cor {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #0f1b2d;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: background 0.2s;
+}
+
+.botao-lado.pretas .lado-cor {
+    background: #0a0a0a;
+}
+
+.lado-texto {
+    flex: 1;
+    text-align: left;
+}
+
+.lado-trocar {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2f6fed;
+}
+
+.acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 22px;
+    border-top: 1px solid rgba(15, 27, 45, 0.1);
+}
+
+.botao {
+    padding: 13px 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: opacity 0.2s, background 0.2s;
+}
+
+.botao:hover {
+    opacity: 0.9;
+}
+
+.botao-primario {
+    background: #2f6fed;
+    color: #ffffff;
+}
+
+.botao-contorno {
+    background: #ffffff;
+    border-color: #0f1b2d;
+    color: #0f1b2d;
+}
+
+.botao-contorno:hover {
+    background: #eef2f8;
+    opacity: 1;
+}
+
+.botao-escuro {
+    background: #0a0a0a;
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    main {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu {
+        width: 100%;
+        max-width: 520px;
+    }
 }

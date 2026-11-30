@@ -149,7 +149,78 @@
                 <img src="assets/images/tb.png" alt="Torre branca">
             </div>
         </div>
+        <aside class="menu">
+            <div class="abas">
+                <button class="aba ativa" data-aba="bot">Bot</button>
+                <button class="aba" data-aba="player">Player</button>
+            </div>
+
+            <div class="painel ativo" id="painel-bot">
+                <section class="secao">
+                    <h2 class="secao-titulo">Dificuldade</h2>
+                    <div class="opcoes">
+                        <button class="opcao">Fácil</button>
+                        <button class="opcao ativa">Médio</button>
+                        <button class="opcao">Difícil</button>
+                    </div>
+                </section>
+
+                <section class="secao">
+                    <h2 class="secao-titulo">Partida</h2>
+                    <div class="opcoes" data-alvo="tempos-bot">
+                        <button class="opcao ativa" data-valor="sem">Sem tempo</button>
+                        <button class="opcao" data-valor="com">Com tempo</button>
+                    </div>
+                    <div class="opcoes tempos oculto" id="tempos-bot">
+                        <button class="opcao">3 min</button>
+                        <button class="opcao ativa">5 min</button>
+                        <button class="opcao">10 min</button>
+                    </div>
+                </section>
+
+                <section class="secao">
+                    <h2 class="secao-titulo">Seu lado</h2>
+                    <button class="botao-lado">
+                        <span class="lado-cor"></span>
+                        <span class="lado-texto">Brancas</span>
+                        <span class="lado-trocar">Inverter</span>
+                    </button>
+                </section>
+            </div>
+
+            <div class="painel" id="painel-player">
+                <section class="secao">
+                    <h2 class="secao-titulo">Partida</h2>
+                    <div class="opcoes" data-alvo="tempos-player">
+                        <button class="opcao ativa" data-valor="sem">Sem tempo</button>
+                        <button class="opcao" data-valor="com">Com tempo</button>
+                    </div>
+                    <div class="opcoes tempos oculto" id="tempos-player">
+                        <button class="opcao">3 min</button>
+                        <button class="opcao ativa">5 min</button>
+                        <button class="opcao">10 min</button>
+                    </div>
+                </section>
+
+                <section class="secao">
+                    <h2 class="secao-titulo">Seu lado</h2>
+                    <button class="botao-lado">
+                        <span class="lado-cor"></span>
+                        <span class="lado-texto">Brancas</span>
+                        <span class="lado-trocar">Inverter</span>
+                    </button>
+                </section>
+            </div>
+
+            <div class="acoes">
+                <button class="botao botao-primario">Novo jogo</button>
+                <button class="botao botao-contorno">Voltar movimento</button>
+                <button class="botao botao-escuro">Desistir</button>
+            </div>
+        </aside>
     </main>
+
+    <script src="assets/js/menu.js"></script>
 </body>
 
 </html>
