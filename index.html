@@ -32,134 +32,15 @@
     </header>
 
     <main>
-        <div class="tabuleiro">
-            <div class="casa clara">
-                <img src="assets/images/tp.png" alt="Torre preta">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/hp.png" alt="Cavalo preto">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/bp.png" alt="Bispo preto">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/qp.png" alt="Dama preta">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/rp.png" alt="Rei preto">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/bp.png" alt="Bispo preto">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/hp.png" alt="Cavalo preto">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/tp.png" alt="Torre preta">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/pp.png" alt="Peão preto">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/pp.png" alt="Peão preto">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/pp.png" alt="Peão preto">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/pp.png" alt="Peão preto">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/pp.png" alt="Peão preto">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/pp.png" alt="Peão preto">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/pp.png" alt="Peão preto">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/pp.png" alt="Peão preto">
-            </div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa escura"></div>
-            <div class="casa clara"></div>
-            <div class="casa clara">
-                <img src="assets/images/pb.png" alt="Peão branco">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/pb.png" alt="Peão branco">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/pb.png" alt="Peão branco">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/pb.png" alt="Peão branco">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/pb.png" alt="Peão branco">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/pb.png" alt="Peão branco">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/pb.png" alt="Peão branco">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/pb.png" alt="Peão branco">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/tb.png" alt="Torre branca">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/hb.png" alt="Cavalo branco">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/bb.png" alt="Bispo branco">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/qb.png" alt="Dama branca">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/rb.png" alt="Rei branco">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/bb.png" alt="Bispo branco">
-            </div>
-            <div class="casa escura">
-                <img src="assets/images/hb.png" alt="Cavalo branco">
-            </div>
-            <div class="casa clara">
-                <img src="assets/images/tb.png" alt="Torre branca">
+        <div class="tabuleiro" id="tabuleiro">
+            <div class="resultado" id="resultado" role="dialog" aria-modal="true" aria-labelledby="resultado-titulo" hidden>
+                <div class="resultado-caixa">
+                    <div class="resultado-pecas" id="resultado-pecas"></div>
+                    <p class="resultado-rotulo">Fim de partida</p>
+                    <h2 class="resultado-titulo" id="resultado-titulo"></h2>
+                    <p class="resultado-motivo" id="resultado-motivo"></p>
+                    <button class="botao botao-primario resultado-botao" id="resultado-iniciar">Iniciar jogo</button>
+                </div>
             </div>
         </div>
 
@@ -227,14 +108,15 @@
             </div>
 
             <div class="acoes">
-                <button class="botao botao-primario">Novo jogo</button>
+                <button class="botao botao-primario" id="btn-iniciar">Iniciar jogo</button>
                 <button class="botao botao-contorno">Voltar movimento</button>
-                <button class="botao botao-escuro">Desistir</button>
+                <button class="botao botao-escuro" id="btn-desistir" disabled>Desistir</button>
             </div>
         </aside>
     </main>
 
     <script src="assets/js/tema.js"></script>
     <script src="assets/js/menu.js"></script>
+    <script src="assets/js/jogo.js"></script>
 </body>
 </html>
