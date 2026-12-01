@@ -302,17 +302,16 @@ const partida = {
     ultimoTick: null,
     posicao: criarPosicaoInicial(),
     roques: criarRoques(),
-    passant: null,        // casa [linha, coluna] "pulada" por um peão que andou duas casas
-    meioLances: 0,        // lances sem captura nem movimento de peão (regra dos 50 lances)
-    historico: new Map(), // chave da posição -> quantas vezes ocorreu
-    ultimoLance: null,    // { de, para }
+    passant: null,        
+    meioLances: 0,      
+    historico: new Map(), 
+    ultimoLance: null,
     pilhaDesfazer: [],
-    selecionada: null,    // [linha, coluna] da peça selecionada
-    destinos: [],         // lances legais da peça selecionada
+    selecionada: null,   
+    destinos: [],      
     promocaoPendente: null
 };
  
-// O bot (assets/js/bot.js) joga o lado oposto ao do jogador nas partidas contra o bot.
 const BOT_IMPLEMENTADO = true;
 const ATRASO_BOT_MS = 500;
 let temporizadorBot = null;
@@ -432,7 +431,6 @@ function pararRelogio() {
     intervaloRelogio = null;
 }
  
-// Desconta do jogador da vez o tempo que passou desde a última checagem.
 function descontarTempo() {
     const agora = Date.now();
     partida.tempos[partida.turno] -= agora - partida.ultimoTick;
@@ -468,17 +466,14 @@ function iniciarRelogio() {
     partida.ultimoTick = Date.now();
     intervaloRelogio = setInterval(tique, INTERVALO_RELOGIO_MS);
 }
- 
-// Passa a vez ao outro lado. As jogadas vão chamar isto depois de cada lance.
+
 function trocarTurno() {
     if (partida.estado !== 'jogando') return;
     if (partida.minutos !== null) descontarTempo();
     partida.turno = partida.turno === 'brancas' ? 'pretas' : 'brancas';
     atualizarRelogios();
 }
- 
-// Durante a partida o menu de configuração fica travado,
-// assim o modo e o lado escolhidos no início não mudam no meio do jogo.
+
 function atualizarControles() {
     const jogando = partida.estado === 'jogando';
     menu.classList.toggle('em-jogo', jogando);
@@ -510,17 +505,12 @@ function mostrarResultado(resultado, motivo) {
     telaResultado.hidden = false;
     resultadoIniciar.focus();
 }
- 
-// ---------------------------------------------------------------------------
-// Vez do bot
-// ---------------------------------------------------------------------------
 
 function cancelarBot() {
     clearTimeout(temporizadorBot);
     temporizadorBot = null;
 }
 
-// Se for a vez do bot, agenda o lance dele (com um pequeno atraso para não parecer instantâneo).
 function agendarBot() {
     cancelarBot();
     if (partida.estado !== 'jogando' || partida.modo !== 'bot' || partida.turno === partida.ladoJogador) return;
@@ -531,10 +521,9 @@ function jogarVezDoBot() {
     temporizadorBot = null;
     if (partida.estado !== 'jogando' || partida.modo !== 'bot' || partida.turno === partida.ladoJogador) return;
     const lance = escolherLanceBot(partida, corDoTurno(), partida.dificuldade);
-    if (lance) executarLance(lance); // promoção do bot: dama (padrão de executarLance)
+    if (lance) executarLance(lance);
 }
 
-// Começa uma partida nova (vale para a primeira vez e depois de vitória, derrota ou empate).
 function iniciarJogo() {
     cancelarBot();
     esconderResultado();
@@ -553,7 +542,6 @@ function iniciarJogo() {
     agendarBot();
 }
  
-// resultado: 'brancas' | 'pretas' | 'empate'. Também será usado por xeque-mate, tempo esgotado etc.
 function encerrarPartida(resultado, motivo) {
     if (partida.estado !== 'jogando') return;
     partida.estado = 'encerrada';
@@ -578,10 +566,6 @@ function desistir() {
     }
 }
  
-// ---------------------------------------------------------------------------
-// Fim de jogo e execução dos lances
-// ---------------------------------------------------------------------------
- 
 function verificarFimDeJogo(chave) {
     const cor = corDoTurno();
  
@@ -602,7 +586,6 @@ function verificarFimDeJogo(chave) {
     }
 }
  
-// `lance` vem de movimentosLegais(). `tipoPromocao` só importa quando o lance é uma promoção.
 function executarLance(lance, tipoPromocao = 'q') {
     if (partida.estado !== 'jogando') return;
     const codigo = partida.posicao[lance.de[0]][lance.de[1]];
@@ -664,7 +647,6 @@ function voltarMovimento() {
     return true;
 }
  
-// Para uso externo (o bot, por exemplo): joga de [linha, coluna] para [linha, coluna] se for legal.
 function jogarLance(de, para, tipoPromocao = 'q') {
     if (partida.estado !== 'jogando' || partida.promocaoPendente) return false;
     const codigo = partida.posicao[de[0]][de[1]];
@@ -674,10 +656,6 @@ function jogarLance(de, para, tipoPromocao = 'q') {
     executarLance(lance, tipoPromocao);
     return true;
 }
- 
-// ---------------------------------------------------------------------------
-// Promoção do peão
-// ---------------------------------------------------------------------------
  
 const telaPromocao = document.getElementById('promocao');
 const promocaoOpcoes = document.getElementById('promocao-opcoes');
@@ -710,17 +688,12 @@ function fecharPromocao() {
     telaPromocao.hidden = true;
 }
  
-// Clicar fora da caixa cancela a promoção e devolve o peão à casa de origem.
 telaPromocao.addEventListener('click', evento => {
     if (evento.target === telaPromocao) fecharPromocao();
 });
  
-// ---------------------------------------------------------------------------
-// Seleção, pontilhado e arrastar peças com o mouse (ou toque)
-// ---------------------------------------------------------------------------
- 
 const LIMIAR_ARRASTO_PX = 4;
-let arrasto = null; // { id, origem, x0, y0, iniciou, jaSelecionada, fantasma }
+let arrasto = null;
  
 function casaDoPonto(x, y) {
     const retangulo = tabuleiro.getBoundingClientRect();
@@ -793,8 +766,7 @@ function limparArrasto() {
     if (tabuleiro.hasPointerCapture(arrasto.id)) tabuleiro.releasePointerCapture(arrasto.id);
     arrasto = null;
 }
- 
-// Usada quando a partida acaba ou recomeça: some com seleção, pontilhado, peça arrastada e promoção aberta.
+
 function cancelarInteracao() {
     limparArrasto();
     fecharPromocao();
@@ -808,7 +780,6 @@ tabuleiro.addEventListener('pointerdown', evento => {
     if (!casa) return;
     const [linha, coluna] = casa;
  
-    // Clique numa casa pontilhada: joga a peça selecionada para lá.
     const lance = destinoEm(linha, coluna);
     if (lance) {
         evento.preventDefault();
@@ -816,7 +787,6 @@ tabuleiro.addEventListener('pointerdown', evento => {
         return;
     }
  
-    // Clique numa peça da vez: seleciona e já deixa pronta para ser arrastada.
     const codigo = partida.posicao[linha][coluna];
     if (codigo && codigo[1] === corDoTurno()) {
         evento.preventDefault();
@@ -854,12 +824,11 @@ tabuleiro.addEventListener('pointerup', evento => {
     limparArrasto();
  
     if (atual.iniciou) {
-        // Soltou fora de uma casa válida: a peça volta e continua selecionada.
         const casa = casaDoPonto(evento.clientX, evento.clientY);
         const lance = casa && destinoEm(casa[0], casa[1]);
         if (lance) tentarLance(lance);
     } else if (atual.jaSelecionada) {
-        desselecionar(); // clicou de novo na peça já selecionada
+        desselecionar();
     }
 });
  

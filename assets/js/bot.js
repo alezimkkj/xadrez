@@ -9,9 +9,10 @@ const BOT_PONTOS_MATE = 100000;
 
 // profundidade = quantos lances à frente o bot olha (contando o dele).
 // chanceErro   = probabilidade de jogar um lance legal aleatório em vez do melhor.
-// Médio e Difícil entram aqui depois; por enquanto eles usam a configuração do Fácil.
 const BOT_DIFICULDADES = {
-    facil: { profundidade: 1, chanceErro: 0.35 }
+    facil: { profundidade: 1, chanceErro: 0.35 },
+    medio: { profundidade: 2, chanceErro: 0.10 },
+    dificil: { profundidade: 3, chanceErro: 0 }
 };
 
 // Todos os lances legais de `cor`. Capturas primeiro, o que ajuda a poda alfa-beta.
