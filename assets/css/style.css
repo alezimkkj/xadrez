@@ -18,6 +18,7 @@
     --casa-clara: #f4f8fd;
     --casa-escura: #3b78c4;
     --tabuleiro-borda: #0d1b3d;
+    --marca-destino: rgba(15, 27, 45, 0.38);
 }
  
 :root[data-tema="claro"] {
@@ -132,15 +133,97 @@ main {
 }
  
 .casa {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
 }
- 
+
 .casa img {
+    position: relative;
+    z-index: 1;
     width: 85%;
     height: 85%;
     object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.tabuleiro {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Destaques por cima da cor da casa (abaixo da peça) */
+.casa::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.casa.ultimo-lance::before,
+.casa.selecionada::before {
+    background: rgba(255, 214, 0, 0.38);
+}
+
+.casa.xeque::before {
+    background: radial-gradient(circle, rgba(229, 72, 77, 0.95) 0%, rgba(229, 72, 77, 0.55) 45%, rgba(229, 72, 77, 0) 75%);
+}
+
+/* Pontilhado: bolinha na casa vazia, anel pontilhado na casa com captura */
+.casa.destino::after,
+.casa.destino-captura::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+.casa.destino::after {
+    width: 28%;
+    height: 28%;
+    background: var(--marca-destino);
+}
+
+.casa.destino-captura::after {
+    inset: 4%;
+    border: 5px dotted var(--marca-destino);
+}
+
+.casa.destino,
+.casa.destino-captura {
+    cursor: pointer;
+}
+
+.casa.movel {
+    cursor: grab;
+}
+
+.tabuleiro.arrastando,
+.tabuleiro.arrastando .casa {
+    cursor: grabbing;
+}
+
+.casa.arrastando img {
+    opacity: 0.3;
+}
+
+.casa.alvo-arrasto {
+    box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.75);
+}
+
+.peca-arrastada {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4));
 }
  
 .clara {
@@ -488,6 +571,56 @@ main {
 .resultado-botao {
     width: 100%;
     margin-top: 10px;
+}
+
+.promocao-caixa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 20px;
+    background: var(--menu-fundo);
+    border: 1px solid var(--cab-borda);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px var(--menu-sombra);
+}
+
+.promocao-opcoes {
+    display: flex;
+    gap: 10px;
+}
+
+.promocao-peca {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--casa-escura);
+    border-radius: 50%;
+    background: var(--casa-clara);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.promocao-peca:hover,
+.promocao-peca:focus-visible {
+    border-color: var(--azul);
+    transform: scale(1.08);
+    outline: none;
+}
+
+.promocao-peca img {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .promocao-peca {
+        width: 52px;
+        height: 52px;
+    }
 }
  
 @media (max-width: 900px) {
