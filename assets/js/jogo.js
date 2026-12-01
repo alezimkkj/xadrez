@@ -24,9 +24,7 @@ const LIMITE_ALERTA_MS = 30000;
 let intervaloRelogio = null;
  
 const PASTA_IMAGENS = 'assets/images/';
- 
-// Tipos: t torre, h cavalo, b bispo, q dama, r rei, p peão
-// Cores: b branca, p preta  (o nome do arquivo é tipo + cor, ex.: "tp.png")
+
 const NOMES_PECAS = {
     t: { nome: 'Torre', feminino: true },
     h: { nome: 'Cavalo', feminino: false },
@@ -52,13 +50,6 @@ function criarPosicaoInicial() {
     ];
 }
  
-// ---------------------------------------------------------------------------
-// Regras do xadrez
-// A posição é uma matriz 8x8 (linha 0 = fileira 8, linha 7 = fileira 1).
-// "cor" nas funções abaixo é 'b' (brancas) ou 'p' (pretas), igual ao 2º caractere do código da peça.
-// Um "estado" é qualquer objeto com { posicao, roques, passant } (a própria `partida` serve).
-// ---------------------------------------------------------------------------
- 
 const DIRECOES_TORRE = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const DIRECOES_BISPO = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
 const SALTOS_CAVALO = [[2, 1], [2, -1], [-2, 1], [-2, -1], [1, 2], [1, -2], [-1, 2], [-1, -2]];
@@ -76,8 +67,7 @@ function criarRoques() {
 function pecaEm(posicao, l, c) {
     return dentro(l, c) ? posicao[l][c] : null;
 }
- 
-// Primeira peça encontrada andando em linha reta a partir de (l, c), sem contar a própria casa.
+
 function primeiraPecaNaLinha(posicao, l, c, dl, dc) {
     for (let i = 1; i < 8; i++) {
         const peca = pecaEm(posicao, l + dl * i, c + dc * i);
@@ -87,9 +77,8 @@ function primeiraPecaNaLinha(posicao, l, c, dl, dc) {
     return null;
 }
  
-// A casa (l, c) está sob ataque de alguma peça da cor `porCor`?
 function casaAtacada(posicao, l, c, porCor) {
-    const direcaoPeao = porCor === 'b' ? 1 : -1; // o peão atacante está "atrás" da casa atacada
+    const direcaoPeao = porCor === 'b' ? 1 : -1;
     for (const dc of [-1, 1]) {
         if (pecaEm(posicao, l + direcaoPeao, c + dc) === 'p' + porCor) return true;
     }
@@ -124,7 +113,6 @@ function emXeque(estado, cor) {
     return rei !== null && casaAtacada(estado.posicao, rei[0], rei[1], oposta(cor));
 }
  
-// Lances "pseudo-legais": respeitam o movimento da peça, mas ainda podem deixar o próprio rei em xeque.
 function movimentosPseudoLegais(estado, l, c) {
     const { posicao } = estado;
     const codigo = posicao[l][c];
@@ -148,7 +136,7 @@ function movimentosPseudoLegais(estado, l, c) {
         const alvo = posicao[pl][pc];
         if (alvo && alvo[1] === cor) return false;
         adicionar(pl, pc, { captura: Boolean(alvo) });
-        return !alvo; // true = a casa estava vazia, o movimento em linha pode continuar
+        return !alvo; 
     };
  
     if (tipo === 'p') {
@@ -176,7 +164,6 @@ function movimentosPseudoLegais(estado, l, c) {
     } else if (tipo === 'r') {
         for (const [dl, dc] of [...DIRECOES_TORRE, ...DIRECOES_BISPO]) andarOuCapturar(l + dl, c + dc);
  
-        // Roque: rei e torre sem ter se movido, caminho livre, rei fora de xeque e sem passar por casa atacada.
         const direitos = estado.roques[cor];
         if (l === linhaBase(cor) && c === 4 && !casaAtacada(posicao, l, c, inimiga)) {
             const livre = (...colunas) => colunas.every(coluna => !posicao[l][coluna]);
@@ -201,7 +188,6 @@ function movimentosPseudoLegais(estado, l, c) {
     return lista;
 }
  
-// Devolve um novo estado com o lance aplicado (não altera o original).
 function aplicarMovimento(estado, lance, tipoPromocao = 'q') {
     const posicao = estado.posicao.map(fileira => fileira.slice());
     const roques = { b: { ...estado.roques.b }, p: { ...estado.roques.p } };
@@ -238,7 +224,6 @@ function aplicarMovimento(estado, lance, tipoPromocao = 'q') {
     return { posicao, roques, passant };
 }
  
-// Lances legais da peça em (l, c): os pseudo-legais que não deixam o próprio rei em xeque.
 function movimentosLegais(estado, l, c) {
     const codigo = estado.posicao[l][c];
     if (!codigo) return [];
@@ -261,14 +246,11 @@ function materialInsuficiente(posicao) {
     posicao.forEach((fileira, l) => fileira.forEach((codigo, c) => {
         if (codigo && codigo[0] !== 'r') pecas.push({ tipo: codigo[0], casaClara: (l + c) % 2 === 0 });
     }));
-    if (pecas.length === 0) return true;                                  // rei x rei
-    if (pecas.length === 1) return pecas[0].tipo === 'h' || pecas[0].tipo === 'b'; // rei + cavalo/bispo x rei
-    // só bispos, todos em casas da mesma cor
+    if (pecas.length === 0) return true;                         
+    if (pecas.length === 1) return pecas[0].tipo === 'h' || pecas[0].tipo === 'b';
     return pecas.every(p => p.tipo === 'b' && p.casaClara === pecas[0].casaClara);
 }
  
-// Identifica a posição para a regra de tripla repetição. A casa de en passant só entra
-// quando existe uma captura en passant legal, como manda a regra.
 function chavePosicao(estado, corDaVez) {
     const pecas = estado.posicao.map(fileira => fileira.map(codigo => codigo || '--').join('')).join('/');
     const roques = ['b', 'p'].map(cor => (estado.roques[cor].k ? 'k' : '') + (estado.roques[cor].q ? 'q' : '')).join('|');
@@ -291,14 +273,14 @@ const TEXTOS_RESULTADO = {
 };
  
 const partida = {
-    estado: 'aguardando', // aguardando | jogando | encerrada
-    modo: null,           // 'bot' | 'player'
-    dificuldade: null,    // 'facil' | 'medio' | 'dificil' (só no modo bot)
-    ladoJogador: null,    // 'brancas' | 'pretas'
+    estado: 'aguardando', 
+    modo: null,       
+    dificuldade: null,
+    ladoJogador: null,   
     turno: null,
     resultado: null,
-    minutos: null,        // null = sem tempo
-    tempos: null,         // { brancas, pretas } em ms restantes
+    minutos: null,        
+    tempos: null,      
     ultimoTick: null,
     posicao: criarPosicaoInicial(),
     roques: criarRoques(),
