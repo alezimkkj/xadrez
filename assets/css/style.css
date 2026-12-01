@@ -1,6 +1,5 @@
 :root {
     --azul: #2f6fed;
-    --azul-claro: #6f9bff;
     --fundo: #1f2a44;
     --cab-fundo: #0f1b2d;
     --cab-borda: rgba(255, 255, 255, 0.08);
@@ -10,24 +9,41 @@
     --menu-texto: #e6ebf3;
     --menu-texto-suave: #8a9ab3;
     --menu-borda: rgba(255, 255, 255, 0.14);
+    --menu-sombra: rgba(0, 0, 0, 0.25);
+    --menu-bolinha-borda: rgba(255, 255, 255, 0.5);
+    --menu-contorno-borda: rgba(255, 255, 255, 0.35);
+    --menu-contorno-texto: #ffffff;
+    --menu-contorno-hover: rgba(255, 255, 255, 0.06);
+    --menu-link: #6f9bff;
     --casa-clara: #f4f8fd;
     --casa-escura: #3b78c4;
     --tabuleiro-borda: #0d1b3d;
 }
-
+ 
 :root[data-tema="claro"] {
     --fundo: #f4f6fa;
     --cab-fundo: #ffffff;
     --cab-borda: rgba(15, 27, 45, 0.1);
     --cab-texto: #0f1b2d;
+    --menu-fundo: #ffffff;
+    --menu-campo: #eef2f8;
+    --menu-texto: #0f1b2d;
+    --menu-texto-suave: #6b7a90;
+    --menu-borda: rgba(15, 27, 45, 0.15);
+    --menu-sombra: rgba(15, 27, 45, 0.1);
+    --menu-bolinha-borda: #0f1b2d;
+    --menu-contorno-borda: #0f1b2d;
+    --menu-contorno-texto: #0f1b2d;
+    --menu-contorno-hover: #eef2f8;
+    --menu-link: #2f6fed;
 }
-
+ 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-
+ 
 body {
     min-height: 100vh;
     display: flex;
@@ -36,7 +52,7 @@ body {
     background: var(--fundo);
     transition: background 0.3s;
 }
-
+ 
 .cabecalho {
     position: relative;
     width: 100%;
@@ -48,7 +64,7 @@ body {
     border-bottom: 1px solid var(--cab-borda);
     transition: background 0.3s, border-color 0.3s;
 }
-
+ 
 .cabecalho-titulo {
     font-family: "Cormorant Garamond", serif;
     font-weight: 500;
@@ -59,7 +75,7 @@ body {
     color: var(--cab-texto);
     transition: color 0.3s;
 }
-
+ 
 .tema-botao {
     position: absolute;
     right: 28px;
@@ -77,25 +93,25 @@ body {
     cursor: pointer;
     transition: border-color 0.2s, color 0.3s;
 }
-
+ 
 .tema-botao:hover {
     border-color: var(--azul);
 }
-
+ 
 .tema-botao svg {
     width: 20px;
     height: 20px;
     display: none;
 }
-
+ 
 :root[data-tema="escuro"] .icone-sol {
     display: block;
 }
-
+ 
 :root[data-tema="claro"] .icone-lua {
     display: block;
 }
-
+ 
 main {
     display: flex;
     justify-content: center;
@@ -103,7 +119,7 @@ main {
     gap: 40px;
     padding: 40px 24px;
 }
-
+ 
 .tabuleiro {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
@@ -113,27 +129,27 @@ main {
     aspect-ratio: 1 / 1;
     border: 6px solid var(--tabuleiro-borda);
 }
-
+ 
 .casa {
     display: flex;
     align-items: center;
     justify-content: center;
 }
-
+ 
 .casa img {
     width: 85%;
     height: 85%;
     object-fit: contain;
 }
-
+ 
 .clara {
     background-color: var(--casa-clara);
 }
-
+ 
 .escura {
     background-color: var(--casa-escura);
 }
-
+ 
 .menu {
     width: 320px;
     display: flex;
@@ -143,18 +159,19 @@ main {
     background: var(--menu-fundo);
     border: 1px solid var(--cab-borda);
     border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 10px 30px var(--menu-sombra);
     font-family: "Inter", sans-serif;
-    color: var(--cab-texto);
+    color: var(--menu-texto);
+    transition: background 0.3s, border-color 0.3s, color 0.3s;
 }
-
+ 
 .abas {
     display: flex;
     padding: 4px;
     background: var(--menu-campo);
     border-radius: 10px;
 }
-
+ 
 .aba {
     flex: 1;
     padding: 10px 0;
@@ -170,28 +187,28 @@ main {
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
 }
-
+ 
 .aba.ativa {
     background: var(--azul);
     color: #ffffff;
 }
-
+ 
 .painel {
     display: none;
     flex-direction: column;
     gap: 22px;
 }
-
+ 
 .painel.ativo {
     display: flex;
 }
-
+ 
 .secao {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
-
+ 
 .secao-titulo {
     font-size: 0.72rem;
     font-weight: 600;
@@ -199,16 +216,16 @@ main {
     text-transform: uppercase;
     color: var(--menu-texto-suave);
 }
-
+ 
 .opcoes {
     display: flex;
     gap: 8px;
 }
-
+ 
 .opcoes.oculto {
     display: none;
 }
-
+ 
 .opcao {
     flex: 1;
     padding: 10px 0;
@@ -222,17 +239,17 @@ main {
     cursor: pointer;
     transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-
+ 
 .opcao:hover {
     border-color: var(--azul);
 }
-
+ 
 .opcao.ativa {
     background: var(--azul);
     border-color: var(--azul);
     color: #ffffff;
 }
-
+ 
 .botao-lado {
     display: flex;
     align-items: center;
@@ -248,37 +265,37 @@ main {
     cursor: pointer;
     transition: border-color 0.2s;
 }
-
+ 
 .botao-lado:hover {
     border-color: var(--azul);
 }
-
+ 
 .lado-cor {
     width: 18px;
     height: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--menu-bolinha-borda);
     border-radius: 50%;
     background: #ffffff;
     transition: background 0.2s;
 }
-
+ 
 .botao-lado.pretas .lado-cor {
     background: #05080e;
 }
-
+ 
 .lado-texto {
     flex: 1;
     text-align: left;
 }
-
+ 
 .lado-trocar {
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--azul-claro);
+    color: var(--menu-link);
 }
-
+ 
 .acoes {
     display: flex;
     flex-direction: column;
@@ -287,7 +304,7 @@ main {
     padding-top: 22px;
     border-top: 1px solid var(--cab-borda);
 }
-
+ 
 .botao {
     padding: 13px 0;
     border: 1px solid transparent;
@@ -299,52 +316,52 @@ main {
     cursor: pointer;
     transition: opacity 0.2s, background 0.2s;
 }
-
+ 
 .botao:hover {
     opacity: 0.9;
 }
-
+ 
 .botao-primario {
     background: var(--azul);
     color: #ffffff;
 }
-
+ 
 .botao-contorno {
     background: transparent;
-    border-color: rgba(255, 255, 255, 0.35);
-    color: #ffffff;
+    border-color: var(--menu-contorno-borda);
+    color: var(--menu-contorno-texto);
 }
-
+ 
 .botao-contorno:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--menu-contorno-hover);
     opacity: 1;
 }
-
+ 
 .botao-escuro {
     background: #05080e;
     border-color: rgba(255, 255, 255, 0.12);
     color: #ffffff;
 }
-
+ 
 @media (max-width: 900px) {
     main {
         flex-direction: column;
         align-items: center;
     }
-
+ 
     .menu {
         width: 100%;
         max-width: 520px;
     }
 }
-
+ 
 @media (max-width: 600px) {
     .cabecalho-titulo {
         font-size: 1.5rem;
         letter-spacing: 0.3em;
         text-indent: 0.3em;
     }
-
+ 
     .tema-botao {
         right: 14px;
     }
