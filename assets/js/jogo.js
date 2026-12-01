@@ -293,6 +293,7 @@ const TEXTOS_RESULTADO = {
 const partida = {
     estado: 'aguardando', // aguardando | jogando | encerrada
     modo: null,           // 'bot' | 'player'
+    dificuldade: null,    // 'facil' | 'medio' | 'dificil' (só no modo bot)
     ladoJogador: null,    // 'brancas' | 'pretas'
     turno: null,
     resultado: null,
@@ -311,9 +312,10 @@ const partida = {
     promocaoPendente: null
 };
  
-// O bot ainda não existe: enquanto isso, nas partidas contra o bot os dois lados são movidos à mão.
-// Quando o bot estiver pronto, basta ligar isto e chamar xadrez.jogarLance(de, para, promocao) na vez dele.
-const BOT_IMPLEMENTADO = false;
+// O bot (assets/js/bot.js) joga o lado oposto ao do jogador nas partidas contra o bot.
+const BOT_IMPLEMENTADO = true;
+const ATRASO_BOT_MS = 500;
+let temporizadorBot = null;
  
 function corDoTurno() {
     return partida.turno === 'brancas' ? 'b' : 'p';
@@ -399,7 +401,10 @@ function lerConfiguracao() {
         minutos = Number(opcaoMinutos.dataset.minutos);
     }
  
-    return { modo: aba, ladoJogador: pretas ? 'pretas' : 'brancas', minutos };
+    const opcaoDificuldade = aba === 'bot' ? painel.querySelector('.opcao.ativa[data-dificuldade]') : null;
+    const dificuldade = opcaoDificuldade ? opcaoDificuldade.dataset.dificuldade : null;
+
+    return { modo: aba, ladoJogador: pretas ? 'pretas' : 'brancas', minutos, dificuldade };
 }
  
 function formatarTempo(ms) {
@@ -506,8 +511,32 @@ function mostrarResultado(resultado, motivo) {
     resultadoIniciar.focus();
 }
  
+// ---------------------------------------------------------------------------
+// Vez do bot
+// ---------------------------------------------------------------------------
+
+function cancelarBot() {
+    clearTimeout(temporizadorBot);
+    temporizadorBot = null;
+}
+
+// Se for a vez do bot, agenda o lance dele (com um pequeno atraso para não parecer instantâneo).
+function agendarBot() {
+    cancelarBot();
+    if (partida.estado !== 'jogando' || partida.modo !== 'bot' || partida.turno === partida.ladoJogador) return;
+    temporizadorBot = setTimeout(jogarVezDoBot, ATRASO_BOT_MS);
+}
+
+function jogarVezDoBot() {
+    temporizadorBot = null;
+    if (partida.estado !== 'jogando' || partida.modo !== 'bot' || partida.turno === partida.ladoJogador) return;
+    const lance = escolherLanceBot(partida, corDoTurno(), partida.dificuldade);
+    if (lance) executarLance(lance); // promoção do bot: dama (padrão de executarLance)
+}
+
 // Começa uma partida nova (vale para a primeira vez e depois de vitória, derrota ou empate).
 function iniciarJogo() {
+    cancelarBot();
     esconderResultado();
     cancelarInteracao();
     partida.posicao = criarPosicaoInicial();
@@ -521,6 +550,7 @@ function iniciarJogo() {
     atualizarControles();
     iniciarRelogio();
     atualizarRelogios();
+    agendarBot();
 }
  
 // resultado: 'brancas' | 'pretas' | 'empate'. Também será usado por xeque-mate, tempo esgotado etc.
@@ -528,6 +558,7 @@ function encerrarPartida(resultado, motivo) {
     if (partida.estado !== 'jogando') return;
     partida.estado = 'encerrada';
     partida.resultado = resultado;
+    cancelarBot();
     pararRelogio();
     cancelarInteracao();
     renderizarTabuleiro();
@@ -596,6 +627,7 @@ function executarLance(lance, tipoPromocao = 'q') {
     renderizarTabuleiro();
     atualizarControles();
     verificarFimDeJogo(chave);
+    agendarBot();
 }
  
 function quantosLancesDesfazer() {
@@ -622,6 +654,7 @@ function voltarMovimento() {
     const quantos = quantosLancesDesfazer();
     if (quantos === 0) return false;
  
+    cancelarBot();
     cancelarInteracao();
     for (let i = 0; i < quantos; i++) desfazerUmLance();
  
