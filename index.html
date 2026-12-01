@@ -32,15 +32,25 @@
     </header>
 
     <main>
-        <div class="tabuleiro" id="tabuleiro">
-            <div class="resultado" id="resultado" role="dialog" aria-modal="true" aria-labelledby="resultado-titulo" hidden>
-                <div class="resultado-caixa">
-                    <div class="resultado-pecas" id="resultado-pecas"></div>
-                    <p class="resultado-rotulo">Fim de partida</p>
-                    <h2 class="resultado-titulo" id="resultado-titulo"></h2>
-                    <p class="resultado-motivo" id="resultado-motivo"></p>
-                    <button class="botao botao-primario resultado-botao" id="resultado-iniciar">Iniciar jogo</button>
+        <div class="area-tabuleiro">
+            <div class="relogio" id="relogio-pretas" hidden>
+                <span class="relogio-lado">Pretas</span>
+                <span class="relogio-tempo" id="tempo-pretas">0:00</span>
+            </div>
+            <div class="tabuleiro" id="tabuleiro">
+                <div class="resultado" id="resultado" role="dialog" aria-modal="true" aria-labelledby="resultado-titulo" hidden>
+                    <div class="resultado-caixa">
+                        <div class="resultado-pecas" id="resultado-pecas"></div>
+                        <p class="resultado-rotulo">Fim de partida</p>
+                        <h2 class="resultado-titulo" id="resultado-titulo"></h2>
+                        <p class="resultado-motivo" id="resultado-motivo"></p>
+                        <button class="botao botao-primario resultado-botao" id="resultado-iniciar">Iniciar jogo</button>
+                    </div>
                 </div>
+            </div>
+            <div class="relogio" id="relogio-brancas" hidden>
+                <span class="relogio-lado">Brancas</span>
+                <span class="relogio-tempo" id="tempo-brancas">0:00</span>
             </div>
         </div>
 
@@ -67,9 +77,9 @@
                         <button class="opcao" data-valor="com">Com tempo</button>
                     </div>
                     <div class="opcoes tempos oculto" id="tempos-bot">
-                        <button class="opcao">3 min</button>
-                        <button class="opcao ativa">5 min</button>
-                        <button class="opcao">10 min</button>
+                        <button class="opcao" data-minutos="3">3 min</button>
+                        <button class="opcao ativa" data-minutos="5">5 min</button>
+                        <button class="opcao" data-minutos="10">10 min</button>
                     </div>
                 </section>
 
@@ -91,9 +101,9 @@
                         <button class="opcao" data-valor="com">Com tempo</button>
                     </div>
                     <div class="opcoes tempos oculto" id="tempos-player">
-                        <button class="opcao">3 min</button>
-                        <button class="opcao ativa">5 min</button>
-                        <button class="opcao">10 min</button>
+                        <button class="opcao" data-minutos="3">3 min</button>
+                        <button class="opcao ativa" data-minutos="5">5 min</button>
+                        <button class="opcao" data-minutos="10">10 min</button>
                     </div>
                 </section>
 

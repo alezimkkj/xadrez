@@ -151,6 +151,61 @@ main {
     background-color: var(--casa-escura);
 }
  
+.area-tabuleiro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+.relogio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--menu-fundo);
+    border: 1px solid var(--cab-borda);
+    border-radius: 10px;
+    font-family: "Inter", sans-serif;
+    color: var(--menu-texto-suave);
+    transition: background 0.3s, border-color 0.2s, color 0.2s;
+}
+
+.relogio[hidden] {
+    display: none;
+}
+
+.relogio-lado {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.relogio-tempo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.relogio.ativo {
+    border-color: var(--azul);
+    color: var(--menu-texto);
+}
+
+.relogio.ativo .relogio-tempo {
+    color: var(--menu-texto);
+}
+
+.relogio.acabando.ativo {
+    border-color: #e5484d;
+}
+
+.relogio.acabando.ativo .relogio-tempo {
+    color: #e5484d;
+}
+
 .menu {
     width: 320px;
     display: flex;

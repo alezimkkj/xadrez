@@ -7,6 +7,20 @@ const resultadoPecas = document.getElementById('resultado-pecas');
 const resultadoTitulo = document.getElementById('resultado-titulo');
 const resultadoMotivo = document.getElementById('resultado-motivo');
 const resultadoIniciar = document.getElementById('resultado-iniciar');
+const relogios = {
+    brancas: {
+        caixa: document.getElementById('relogio-brancas'),
+        tempo: document.getElementById('tempo-brancas')
+    },
+    pretas: {
+        caixa: document.getElementById('relogio-pretas'),
+        tempo: document.getElementById('tempo-pretas')
+    }
+};
+
+const INTERVALO_RELOGIO_MS = 100;
+const LIMITE_ALERTA_MS = 30000;
+let intervaloRelogio = null;
 
 const PASTA_IMAGENS = 'assets/images/';
 
@@ -49,6 +63,9 @@ const partida = {
     ladoJogador: null,    // 'brancas' | 'pretas'
     turno: null,
     resultado: null,
+    minutos: null,        // null = sem tempo
+    tempos: null,         // { brancas, pretas } em ms restantes
+    ultimoTick: null,
     posicao: criarPosicaoInicial()
 };
 
@@ -86,7 +103,85 @@ function lerConfiguracao() {
     const aba = document.querySelector('.aba.ativa').dataset.aba;
     const painel = document.getElementById('painel-' + aba);
     const pretas = painel.querySelector('.botao-lado').classList.contains('pretas');
-    return { modo: aba, ladoJogador: pretas ? 'pretas' : 'brancas' };
+
+    let minutos = null;
+    const grupoTempo = painel.querySelector('.opcoes[data-alvo]');
+    if (grupoTempo.querySelector('.opcao.ativa').dataset.valor === 'com') {
+        const opcaoMinutos = document.getElementById(grupoTempo.dataset.alvo).querySelector('.opcao.ativa');
+        minutos = Number(opcaoMinutos.dataset.minutos);
+    }
+
+    return { modo: aba, ladoJogador: pretas ? 'pretas' : 'brancas', minutos };
+}
+
+function formatarTempo(ms) {
+    const totalSegundos = Math.ceil(Math.max(ms, 0) / 1000);
+    const minutos = Math.floor(totalSegundos / 60);
+    const segundos = String(totalSegundos % 60).padStart(2, '0');
+    return minutos + ':' + segundos;
+}
+
+function atualizarRelogios() {
+    const comTempo = partida.minutos !== null;
+    ['brancas', 'pretas'].forEach(lado => {
+        const { caixa, tempo } = relogios[lado];
+        caixa.hidden = !comTempo;
+        if (!comTempo) return;
+        const restante = partida.tempos[lado];
+        tempo.textContent = formatarTempo(restante);
+        caixa.classList.toggle('ativo', partida.estado === 'jogando' && partida.turno === lado);
+        caixa.classList.toggle('acabando', restante <= LIMITE_ALERTA_MS);
+    });
+}
+
+function pararRelogio() {
+    clearInterval(intervaloRelogio);
+    intervaloRelogio = null;
+}
+
+// Desconta do jogador da vez o tempo que passou desde a última checagem.
+function descontarTempo() {
+    const agora = Date.now();
+    partida.tempos[partida.turno] -= agora - partida.ultimoTick;
+    partida.ultimoTick = agora;
+}
+
+function tique() {
+    if (partida.estado !== 'jogando') return;
+    descontarTempo();
+    if (partida.tempos[partida.turno] <= 0) {
+        partida.tempos[partida.turno] = 0;
+        fimDeTempo(partida.turno);
+        return;
+    }
+    atualizarRelogios();
+}
+
+function fimDeTempo(lado) {
+    const vencedor = lado === 'brancas' ? 'pretas' : 'brancas';
+    const motivo = partida.modo === 'bot' && lado === partida.ladoJogador
+        ? 'Seu tempo acabou.'
+        : 'O tempo das ' + lado + ' acabou.';
+    encerrarPartida(vencedor, motivo);
+}
+
+function iniciarRelogio() {
+    pararRelogio();
+    if (partida.minutos === null) return;
+    partida.tempos = {
+        brancas: partida.minutos * 60000,
+        pretas: partida.minutos * 60000
+    };
+    partida.ultimoTick = Date.now();
+    intervaloRelogio = setInterval(tique, INTERVALO_RELOGIO_MS);
+}
+
+// Passa a vez ao outro lado. As jogadas vão chamar isto depois de cada lance.
+function trocarTurno() {
+    if (partida.estado !== 'jogando') return;
+    if (partida.minutos !== null) descontarTempo();
+    partida.turno = partida.turno === 'brancas' ? 'pretas' : 'brancas';
+    atualizarRelogios();
 }
 
 // Durante a partida o menu de configuração fica travado,
@@ -133,6 +228,8 @@ function iniciarJogo() {
     });
     renderizarTabuleiro();
     atualizarControles();
+    iniciarRelogio();
+    atualizarRelogios();
 }
 
 // resultado: 'brancas' | 'pretas' | 'empate'. Também será usado por xeque-mate, tempo esgotado etc.
@@ -140,7 +237,9 @@ function encerrarPartida(resultado, motivo) {
     if (partida.estado !== 'jogando') return;
     partida.estado = 'encerrada';
     partida.resultado = resultado;
+    pararRelogio();
     atualizarControles();
+    atualizarRelogios();
     mostrarResultado(resultado, motivo);
 }
 
@@ -162,4 +261,4 @@ btnDesistir.addEventListener('click', desistir);
 renderizarTabuleiro();
 atualizarControles();
 
-window.xadrez = { partida, iniciarJogo, encerrarPartida, desistir };
+window.xadrez = { partida, iniciarJogo, encerrarPartida, desistir, trocarTurno };
