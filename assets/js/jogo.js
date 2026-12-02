@@ -40,7 +40,7 @@ function criarPosicaoInicial() {
     const vazia = () => Array(8).fill(null);
     return [
         FILEIRA_PRINCIPAL.map(tipo => tipo + 'p'),
-        Array(8).fill('pp'),
+        Array(8).fill('pp'), // peão preto siginifica o PP
         vazia(),
         vazia(),
         vazia(),
@@ -679,7 +679,7 @@ let arrasto = null;
  
 function casaDoPonto(x, y) {
     const retangulo = tabuleiro.getBoundingClientRect();
-    const lado = tabuleiro.clientWidth / 8; // clientWidth não conta a borda
+    const lado = tabuleiro.clientWidth / 8;
     const coluna = Math.floor((x - retangulo.left - tabuleiro.clientLeft) / lado);
     const linha = Math.floor((y - retangulo.top - tabuleiro.clientTop) / lado);
     return dentro(linha, coluna) ? [linha, coluna] : null;
